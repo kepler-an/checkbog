@@ -1,0 +1,131 @@
+---
+const clients = [
+  {
+    name: "AEROASA",
+    logo: "/clients/aeroasa.png",
+    tag: "Asociación Solidarista",
+    description: "Sitio institucional para gestionar beneficios, comunicación y trámites con sus asociados.",
+    url: "https://aeroasacr.com/",
+    host: "aeroasacr.com",
+  },
+  {
+    name: "Eymi Plantas",
+    logo: undefined as string | undefined,
+    tag: "PYME · Vivero",
+    description: "Catálogo digital para mostrar y vender su colección de plantas ornamentales.",
+    url: "https://www.eymiplantas.com/",
+    host: "eymiplantas.com",
+  },
+];
+---
+<section class="clients" id="clientes">
+  <div class="container">
+    <div class="clients-header reveal">
+      <span class="section-tag">Nuestros clientes</span>
+      <h2 class="section-title">Negocios que ya confían en Checkbog</h2>
+      <p class="section-subtitle" style="margin: 0 auto;">Estos son algunos de los proyectos que ya están en línea funcionando para nuestros clientes.</p>
+    </div>
+    <div class="clients-grid">
+      {clients.map((client, i) => (
+        <a
+          class="client-card reveal"
+          style={`transition-delay: ${i * 0.1}s`}
+          href={client.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visitar el sitio de ${client.name} (se abre en una pestaña nueva)`}
+        >
+          {client.logo && (
+            <img class="client-logo" src={client.logo} alt={`Logo de ${client.name}`} width="56" height="56" loading="lazy" />
+          )}
+          <span class="client-tag">{client.tag}</span>
+          <h3 class="client-name">{client.name}</h3>
+          <p class="client-desc">{client.description}</p>
+          <span class="client-link">
+            {client.host}
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 4h6v6M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .clients {
+    padding: 5rem 0;
+    background: var(--color-gray-soft);
+  }
+  .clients-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .client-card {
+    display: block;
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    padding: 2.25rem;
+    border: 1px solid var(--color-gray-mid);
+    transition: var(--transition), box-shadow var(--transition);
+  }
+  .client-card:hover {
+    box-shadow: 0 8px 30px rgba(108,76,241,0.1);
+    border-color: var(--color-purple-light);
+    transform: translateY(-2px);
+  }
+  .client-logo {
+    height: 56px;
+    width: 56px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+  }
+  .client-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-purple);
+    background: rgba(108,76,241,0.1);
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+  .client-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-navy);
+    margin-bottom: 0.6rem;
+  }
+  .client-desc {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .client-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-purple);
+  }
+  .client-card:hover .client-link { color: var(--color-purple-light); }
+
+  @media (max-width: 640px) {
+    .clients-grid { grid-template-columns: 1fr; }
+  }
+</style>
